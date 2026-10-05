@@ -1,0 +1,43 @@
+{"kind": "paraphrase", "q": "Why did training keep dying partway through a run?", "file": "trailcam/notes/next_steps.md", "contains": "file handles"}
+{"kind": "paraphrase", "q": "What fixed the too many open files error?", "file": "trailcam/notes/next_steps.md", "contains": "worker_init_fn"}
+{"kind": "paraphrase", "q": "How accurate is the animal classifier on night shots?", "file": "trailcam/notes/next_steps.md", "contains": "78%"}
+{"kind": "paraphrase", "q": "What image resolution did I settle on and why not go bigger?", "file": "trailcam/notes/next_steps.md", "contains": "384 px"}
+{"kind": "paraphrase", "q": "What happened with the mixed-up deer labels?", "file": "trailcam/notes/next_steps.md", "contains": "swapped"}
+{"kind": "paraphrase", "q": "When does the daily email go out?", "file": "trailcam/README.md", "contains": "07:30"}
+{"kind": "paraphrase", "q": "How do the photos get from the cameras to the computer?", "file": "trailcam/README.md", "contains": "USB hub"}
+{"kind": "paraphrase", "q": "How are transactions sorted into categories now?", "file": "budgetbot/notes/design.md", "contains": "gradient-boosted"}
+{"kind": "paraphrase", "q": "What happens to a transaction the model is unsure about?", "file": "budgetbot/notes/design.md", "contains": "review queue"}
+{"kind": "paraphrase", "q": "Why was the monthly report slow and what sped it up?", "file": "budgetbot/notes/design.md", "contains": "index on"}
+{"kind": "paraphrase", "q": "How do I avoid counting the same purchase twice?", "file": "budgetbot/notes/design.md", "contains": "three days"}
+{"kind": "paraphrase", "q": "Why didn't I connect directly to the bank through an aggregator?", "file": "budgetbot/notes/design.md", "contains": "Plaid"}
+{"kind": "paraphrase", "q": "How much usable storage does the file server have?", "file": "homelab/notes/runbook.md", "contains": "21 TB"}
+{"kind": "paraphrase", "q": "Where do offsite backups go and how long are they kept?", "file": "homelab/notes/runbook.md", "contains": "Backblaze"}
+{"kind": "paraphrase", "q": "Why did HTTPS certs fail to renew?", "file": "homelab/notes/runbook.md", "contains": "port 80"}
+{"kind": "paraphrase", "q": "How long did rebuilding the array take after swapping the disk?", "file": "homelab/notes/runbook.md", "contains": "19 hours"}
+{"kind": "paraphrase", "q": "What happens during a power outage?", "file": "homelab/notes/runbook.md", "contains": "25 minutes"}
+{"kind": "paraphrase", "q": "Why Bevy instead of Godot?", "file": "pixelquest/notes/devlog.md", "contains": "deterministic"}
+{"kind": "paraphrase", "q": "What made the controls stop feeling floaty?", "file": "pixelquest/notes/devlog.md", "contains": "Coyote time"}
+{"kind": "paraphrase", "q": "What caused the slowdown in the forest level?", "file": "pixelquest/notes/devlog.md", "contains": "draw call"}
+{"kind": "paraphrase", "q": "How do old save files stay compatible with new versions?", "file": "pixelquest/notes/devlog.md", "contains": "migration"}
+{"kind": "paraphrase", "q": "Can I sell the game's music separately?", "file": "pixelquest/notes/devlog.md", "contains": "soundtrack sale"}
+{"kind": "paraphrase", "q": "How often is the bus location feed fetched?", "file": "transitmap/notes/next_steps.md", "contains": "15 seconds"}
+{"kind": "paraphrase", "q": "How good are my arrival estimates compared with the agency's?", "file": "transitmap/notes/next_steps.md", "contains": "68 seconds"}
+{"kind": "paraphrase", "q": "Why did the server run out of RAM?", "file": "transitmap/notes/next_steps.md", "contains": "streaming"}
+{"kind": "paraphrase", "q": "Was a fancier ML model worth it for predictions?", "file": "transitmap/notes/next_steps.md", "contains": "3 seconds"}
+{"kind": "paraphrase", "q": "What goes wrong when a bus is rerouted?", "file": "transitmap/notes/next_steps.md", "contains": "Detoured"}
+{"kind": "paraphrase", "q": "How long is raw GPS data retained?", "file": "transitmap/notes/next_steps.md", "contains": "30 days"}
+{"kind": "keyword", "q": "HDF5 worker_init_fn", "file": "trailcam/notes/next_steps.md", "contains": "file handles"}
+{"kind": "keyword", "q": "ONNX export", "file": "trailcam/notes/next_steps.md", "contains": "Raspberry Pi 5"}
+{"kind": "keyword", "q": "Fastmail SMTP", "file": "trailcam/README.md", "contains": "keyring"}
+{"kind": "keyword", "q": "account_id posted_date", "file": "budgetbot/notes/design.md", "contains": "11 seconds"}
+{"kind": "keyword", "q": "Plaid", "file": "budgetbot/notes/design.md", "contains": "monthly fee"}
+{"kind": "keyword", "q": "restic B2", "file": "homelab/notes/runbook.md", "contains": "03:15"}
+{"kind": "keyword", "q": "DNS-01", "file": "homelab/notes/runbook.md", "contains": "Cloudflare plugin"}
+{"kind": "keyword", "q": "NUT", "file": "homelab/notes/runbook.md", "contains": "30%"}
+{"kind": "keyword", "q": "RAID-Z1", "file": "homelab/notes/runbook.md", "contains": "21 TB"}
+{"kind": "keyword", "q": "RON", "file": "pixelquest/notes/devlog.md", "contains": "version number"}
+{"kind": "keyword", "q": "Ogg Vorbis", "file": "pixelquest/notes/devlog.md", "contains": "preloaded WAV"}
+{"kind": "keyword", "q": "coyote time jump buffer", "file": "pixelquest/notes/devlog.md", "contains": "6 frames"}
+{"kind": "keyword", "q": "GTFS-Realtime", "file": "transitmap/notes/next_steps.md", "contains": "MapLibre"}
+{"kind": "keyword", "q": "PostGIS", "file": "transitmap/notes/next_steps.md", "contains": "15 seconds"}
+{"kind": "keyword", "q": "Fly.io 512 MB", "file": "transitmap/notes/next_steps.md", "contains": "streaming"}

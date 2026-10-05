@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks commits that contain index files or text from privately indexed notes.
+exec "$(git rev-parse --show-toplevel)/.venv/Scripts/python.exe" -m recall.cli guard

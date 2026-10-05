@@ -1,0 +1,25 @@
+# Config for the public sample corpus (invented notes). Used by eval/run_eval.py.
+[[sources]]
+name = "TrailCam"
+path = "trailcam"
+public = true
+
+[[sources]]
+name = "BudgetBot"
+path = "budgetbot"
+public = true
+
+[[sources]]
+name = "HomeLab"
+path = "homelab"
+public = true
+
+[[sources]]
+name = "PixelQuest"
+path = "pixelquest"
+public = true
+
+[[sources]]
+name = "TransitMap"
+path = "transitmap"
+public = true

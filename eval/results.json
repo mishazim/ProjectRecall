@@ -1,0 +1,78 @@
+{
+  "bm25": {
+    "all": {
+      "hit@1": 0.7441860465116279,
+      "hit@3": 0.7906976744186046,
+      "hit@5": 0.8372093023255814,
+      "mrr@5": 0.7740310077519379
+    },
+    "paraphrase": {
+      "hit@1": 0.6071428571428571,
+      "hit@3": 0.6785714285714286,
+      "hit@5": 0.75,
+      "mrr@5": 0.6529761904761904
+    },
+    "keyword": {
+      "hit@1": 1.0,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "ms_per_query": 0.2,
+    "misses": [
+      "What image resolution did I settle on and why not go bigger?",
+      "How are transactions sorted into categories now?",
+      "What happens to a transaction the model is unsure about?",
+      "How do I avoid counting the same purchase twice?",
+      "Why didn't I connect directly to the bank through an aggregator?",
+      "Why did HTTPS certs fail to renew?",
+      "How long did rebuilding the array take after swapping the disk?"
+    ]
+  },
+  "vector": {
+    "all": {
+      "hit@1": 0.9069767441860465,
+      "hit@3": 0.9767441860465116,
+      "hit@5": 0.9767441860465116,
+      "mrr@5": 0.937984496124031
+    },
+    "paraphrase": {
+      "hit@1": 0.9285714285714286,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@5": 0.9583333333333334
+    },
+    "keyword": {
+      "hit@1": 0.8666666666666667,
+      "hit@3": 0.9333333333333333,
+      "hit@5": 0.9333333333333333,
+      "mrr@5": 0.9
+    },
+    "ms_per_query": 21.5,
+    "misses": [
+      "GTFS-Realtime"
+    ]
+  },
+  "hybrid": {
+    "all": {
+      "hit@1": 0.9534883720930233,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@5": 0.9728682170542636
+    },
+    "paraphrase": {
+      "hit@1": 0.9642857142857143,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@5": 0.9761904761904763
+    },
+    "keyword": {
+      "hit@1": 0.9333333333333333,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@5": 0.9666666666666667
+    },
+    "ms_per_query": 21.9,
+    "misses": []
+  }
+}
