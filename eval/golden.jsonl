@@ -1,43 +1,158 @@
-{"kind": "paraphrase", "q": "Why did training keep dying partway through a run?", "file": "trailcam/notes/next_steps.md", "contains": "file handles"}
-{"kind": "paraphrase", "q": "What fixed the too many open files error?", "file": "trailcam/notes/next_steps.md", "contains": "worker_init_fn"}
-{"kind": "paraphrase", "q": "How accurate is the animal classifier on night shots?", "file": "trailcam/notes/next_steps.md", "contains": "78%"}
-{"kind": "paraphrase", "q": "What image resolution did I settle on and why not go bigger?", "file": "trailcam/notes/next_steps.md", "contains": "384 px"}
-{"kind": "paraphrase", "q": "What happened with the mixed-up deer labels?", "file": "trailcam/notes/next_steps.md", "contains": "swapped"}
-{"kind": "paraphrase", "q": "When does the daily email go out?", "file": "trailcam/README.md", "contains": "07:30"}
-{"kind": "paraphrase", "q": "How do the photos get from the cameras to the computer?", "file": "trailcam/README.md", "contains": "USB hub"}
-{"kind": "paraphrase", "q": "How are transactions sorted into categories now?", "file": "budgetbot/notes/design.md", "contains": "gradient-boosted"}
-{"kind": "paraphrase", "q": "What happens to a transaction the model is unsure about?", "file": "budgetbot/notes/design.md", "contains": "review queue"}
-{"kind": "paraphrase", "q": "Why was the monthly report slow and what sped it up?", "file": "budgetbot/notes/design.md", "contains": "index on"}
-{"kind": "paraphrase", "q": "How do I avoid counting the same purchase twice?", "file": "budgetbot/notes/design.md", "contains": "three days"}
-{"kind": "paraphrase", "q": "Why didn't I connect directly to the bank through an aggregator?", "file": "budgetbot/notes/design.md", "contains": "Plaid"}
-{"kind": "paraphrase", "q": "How much usable storage does the file server have?", "file": "homelab/notes/runbook.md", "contains": "21 TB"}
-{"kind": "paraphrase", "q": "Where do offsite backups go and how long are they kept?", "file": "homelab/notes/runbook.md", "contains": "Backblaze"}
-{"kind": "paraphrase", "q": "Why did HTTPS certs fail to renew?", "file": "homelab/notes/runbook.md", "contains": "port 80"}
-{"kind": "paraphrase", "q": "How long did rebuilding the array take after swapping the disk?", "file": "homelab/notes/runbook.md", "contains": "19 hours"}
-{"kind": "paraphrase", "q": "What happens during a power outage?", "file": "homelab/notes/runbook.md", "contains": "25 minutes"}
-{"kind": "paraphrase", "q": "Why Bevy instead of Godot?", "file": "pixelquest/notes/devlog.md", "contains": "deterministic"}
-{"kind": "paraphrase", "q": "What made the controls stop feeling floaty?", "file": "pixelquest/notes/devlog.md", "contains": "Coyote time"}
-{"kind": "paraphrase", "q": "What caused the slowdown in the forest level?", "file": "pixelquest/notes/devlog.md", "contains": "draw call"}
-{"kind": "paraphrase", "q": "How do old save files stay compatible with new versions?", "file": "pixelquest/notes/devlog.md", "contains": "migration"}
-{"kind": "paraphrase", "q": "Can I sell the game's music separately?", "file": "pixelquest/notes/devlog.md", "contains": "soundtrack sale"}
-{"kind": "paraphrase", "q": "How often is the bus location feed fetched?", "file": "transitmap/notes/next_steps.md", "contains": "15 seconds"}
-{"kind": "paraphrase", "q": "How good are my arrival estimates compared with the agency's?", "file": "transitmap/notes/next_steps.md", "contains": "68 seconds"}
-{"kind": "paraphrase", "q": "Why did the server run out of RAM?", "file": "transitmap/notes/next_steps.md", "contains": "streaming"}
-{"kind": "paraphrase", "q": "Was a fancier ML model worth it for predictions?", "file": "transitmap/notes/next_steps.md", "contains": "3 seconds"}
-{"kind": "paraphrase", "q": "What goes wrong when a bus is rerouted?", "file": "transitmap/notes/next_steps.md", "contains": "Detoured"}
-{"kind": "paraphrase", "q": "How long is raw GPS data retained?", "file": "transitmap/notes/next_steps.md", "contains": "30 days"}
-{"kind": "keyword", "q": "HDF5 worker_init_fn", "file": "trailcam/notes/next_steps.md", "contains": "file handles"}
-{"kind": "keyword", "q": "ONNX export", "file": "trailcam/notes/next_steps.md", "contains": "Raspberry Pi 5"}
-{"kind": "keyword", "q": "Fastmail SMTP", "file": "trailcam/README.md", "contains": "keyring"}
-{"kind": "keyword", "q": "account_id posted_date", "file": "budgetbot/notes/design.md", "contains": "11 seconds"}
-{"kind": "keyword", "q": "Plaid", "file": "budgetbot/notes/design.md", "contains": "monthly fee"}
-{"kind": "keyword", "q": "restic B2", "file": "homelab/notes/runbook.md", "contains": "03:15"}
-{"kind": "keyword", "q": "DNS-01", "file": "homelab/notes/runbook.md", "contains": "Cloudflare plugin"}
-{"kind": "keyword", "q": "NUT", "file": "homelab/notes/runbook.md", "contains": "30%"}
-{"kind": "keyword", "q": "RAID-Z1", "file": "homelab/notes/runbook.md", "contains": "21 TB"}
-{"kind": "keyword", "q": "RON", "file": "pixelquest/notes/devlog.md", "contains": "version number"}
-{"kind": "keyword", "q": "Ogg Vorbis", "file": "pixelquest/notes/devlog.md", "contains": "preloaded WAV"}
-{"kind": "keyword", "q": "coyote time jump buffer", "file": "pixelquest/notes/devlog.md", "contains": "6 frames"}
-{"kind": "keyword", "q": "GTFS-Realtime", "file": "transitmap/notes/next_steps.md", "contains": "MapLibre"}
-{"kind": "keyword", "q": "PostGIS", "file": "transitmap/notes/next_steps.md", "contains": "15 seconds"}
-{"kind": "keyword", "q": "Fly.io 512 MB", "file": "transitmap/notes/next_steps.md", "contains": "streaming"}
+{"split": "dev", "kind": "paraphrase", "q": "Why did training keep dying partway through a run?", "file": "trailcam/notes/next_steps.md", "contains": "file handles"}
+{"split": "dev", "kind": "paraphrase", "q": "What fixed the too many open files error?", "file": "trailcam/notes/next_steps.md", "contains": "worker_init_fn"}
+{"split": "dev", "kind": "paraphrase", "q": "How accurate is the animal classifier on night shots?", "file": "trailcam/notes/next_steps.md", "contains": "78%"}
+{"split": "dev", "kind": "paraphrase", "q": "What image resolution did I settle on and why not go bigger?", "file": "trailcam/notes/next_steps.md", "contains": "384 px"}
+{"split": "dev", "kind": "paraphrase", "q": "What happened with the mixed-up deer labels?", "file": "trailcam/notes/next_steps.md", "contains": "swapped"}
+{"split": "dev", "kind": "paraphrase", "q": "When does the daily email go out?", "file": "trailcam/README.md", "contains": "07:30"}
+{"split": "dev", "kind": "paraphrase", "q": "How do the photos get from the cameras to the computer?", "file": "trailcam/README.md", "contains": "USB hub"}
+{"split": "dev", "kind": "paraphrase", "q": "How are transactions sorted into categories now?", "file": "budgetbot/notes/design.md", "contains": "gradient-boosted"}
+{"split": "dev", "kind": "paraphrase", "q": "What happens to a transaction the model is unsure about?", "file": "budgetbot/notes/design.md", "contains": "review queue"}
+{"split": "dev", "kind": "paraphrase", "q": "Why was the monthly report slow and what sped it up?", "file": "budgetbot/notes/design.md", "contains": "index on"}
+{"split": "dev", "kind": "paraphrase", "q": "How do I avoid counting the same purchase twice?", "file": "budgetbot/notes/design.md", "contains": "three days"}
+{"split": "dev", "kind": "paraphrase", "q": "Why didn't I connect directly to the bank through an aggregator?", "file": "budgetbot/notes/design.md", "contains": "Plaid"}
+{"split": "dev", "kind": "paraphrase", "q": "How much usable storage does the file server have?", "file": "homelab/notes/runbook.md", "contains": "21 TB"}
+{"split": "dev", "kind": "paraphrase", "q": "Where do offsite backups go and how long are they kept?", "file": "homelab/notes/runbook.md", "contains": "Backblaze"}
+{"split": "dev", "kind": "paraphrase", "q": "Why did HTTPS certs fail to renew?", "file": "homelab/notes/runbook.md", "contains": "port 80"}
+{"split": "dev", "kind": "paraphrase", "q": "How long did rebuilding the array take after swapping the disk?", "file": "homelab/notes/runbook.md", "contains": "19 hours"}
+{"split": "dev", "kind": "paraphrase", "q": "What happens during a power outage?", "file": "homelab/notes/runbook.md", "contains": "25 minutes"}
+{"split": "dev", "kind": "paraphrase", "q": "Why Bevy instead of Godot?", "file": "pixelquest/notes/devlog.md", "contains": "deterministic"}
+{"split": "dev", "kind": "paraphrase", "q": "What made the controls stop feeling floaty?", "file": "pixelquest/notes/devlog.md", "contains": "Coyote time"}
+{"split": "dev", "kind": "paraphrase", "q": "What caused the slowdown in the forest level?", "file": "pixelquest/notes/devlog.md", "contains": "draw call"}
+{"split": "dev", "kind": "paraphrase", "q": "How do old save files stay compatible with new versions?", "file": "pixelquest/notes/devlog.md", "contains": "migration"}
+{"split": "dev", "kind": "paraphrase", "q": "Can I sell the game's music separately?", "file": "pixelquest/notes/devlog.md", "contains": "soundtrack sale"}
+{"split": "dev", "kind": "paraphrase", "q": "How often is the bus location feed fetched?", "file": "transitmap/notes/next_steps.md", "contains": "15 seconds"}
+{"split": "dev", "kind": "paraphrase", "q": "How good are my arrival estimates compared with the agency's?", "file": "transitmap/notes/next_steps.md", "contains": "68 seconds"}
+{"split": "dev", "kind": "paraphrase", "q": "Why did the server run out of RAM?", "file": "transitmap/notes/next_steps.md", "contains": "streaming"}
+{"split": "dev", "kind": "paraphrase", "q": "Was a fancier ML model worth it for predictions?", "file": "transitmap/notes/next_steps.md", "contains": "3 seconds"}
+{"split": "dev", "kind": "paraphrase", "q": "What goes wrong when a bus is rerouted?", "file": "transitmap/notes/next_steps.md", "contains": "Detoured"}
+{"split": "dev", "kind": "paraphrase", "q": "How long is raw GPS data retained?", "file": "transitmap/notes/next_steps.md", "contains": "30 days"}
+{"split": "dev", "kind": "keyword", "q": "HDF5 worker_init_fn", "file": "trailcam/notes/next_steps.md", "contains": "file handles"}
+{"split": "dev", "kind": "keyword", "q": "ONNX export", "file": "trailcam/notes/next_steps.md", "contains": "Raspberry Pi 5"}
+{"split": "dev", "kind": "keyword", "q": "Fastmail SMTP", "file": "trailcam/README.md", "contains": "keyring"}
+{"split": "dev", "kind": "keyword", "q": "account_id posted_date", "file": "budgetbot/notes/design.md", "contains": "11 seconds"}
+{"split": "dev", "kind": "keyword", "q": "Plaid", "file": "budgetbot/notes/design.md", "contains": "monthly fee"}
+{"split": "dev", "kind": "keyword", "q": "restic B2", "file": "homelab/notes/runbook.md", "contains": "03:15"}
+{"split": "dev", "kind": "keyword", "q": "DNS-01", "file": "homelab/notes/runbook.md", "contains": "Cloudflare plugin"}
+{"split": "dev", "kind": "keyword", "q": "NUT", "file": "homelab/notes/runbook.md", "contains": "30%"}
+{"split": "dev", "kind": "keyword", "q": "RAID-Z1", "file": "homelab/notes/runbook.md", "contains": "21 TB"}
+{"split": "dev", "kind": "keyword", "q": "RON", "file": "pixelquest/notes/devlog.md", "contains": "version number"}
+{"split": "dev", "kind": "keyword", "q": "Ogg Vorbis", "file": "pixelquest/notes/devlog.md", "contains": "preloaded WAV"}
+{"split": "dev", "kind": "keyword", "q": "coyote time jump buffer", "file": "pixelquest/notes/devlog.md", "contains": "6 frames"}
+{"split": "dev", "kind": "keyword", "q": "GTFS-Realtime", "file": "transitmap/notes/next_steps.md", "contains": "MapLibre"}
+{"split": "dev", "kind": "keyword", "q": "PostGIS", "file": "transitmap/notes/next_steps.md", "contains": "15 seconds"}
+{"split": "dev", "kind": "keyword", "q": "Fly.io 512 MB", "file": "transitmap/notes/next_steps.md", "contains": "streaming"}
+{"split": "test", "kind": "paraphrase", "q": "Why did the bird audio model's loss blow up early in training?", "file": "birdsong/notes/next_steps.md", "contains": "epsilon"}
+{"split": "dev", "kind": "paraphrase", "q": "What made the graphics card fill up while checking the bird model?", "file": "birdsong/notes/next_steps.md", "contains": "no_grad"}
+{"split": "test", "kind": "paraphrase", "q": "Which two birds did the classifier mix up, and what helped?", "file": "birdsong/notes/next_steps.md", "contains": "mel bins"}
+{"split": "test", "kind": "paraphrase", "q": "What sample rate are bird recordings converted to?", "file": "birdsong/notes/next_steps.md", "contains": "22.05 kHz"}
+{"split": "test", "kind": "paraphrase", "q": "How fast does the bird classifier run on the small Pi?", "file": "birdsong/notes/next_steps.md", "contains": "410 ms"}
+{"split": "test", "kind": "keyword", "q": "torch.no_grad", "file": "birdsong/notes/next_steps.md", "contains": "8 GB"}
+{"split": "test", "kind": "keyword", "q": "ONNX Raspberry Pi Zero", "file": "birdsong/notes/next_steps.md", "contains": "410 ms"}
+{"split": "dev", "kind": "keyword", "q": "SNR augmentation", "file": "birdsong/notes/next_steps.md", "contains": "rain and traffic"}
+{"split": "test", "kind": "paraphrase", "q": "Why did the leaf disease model do badly on real garden pictures?", "file": "plantdoc/notes/devlog.md", "contains": "grey backgrounds"}
+{"split": "dev", "kind": "paraphrase", "q": "How did near-identical leaf photos inflate the test score?", "file": "plantdoc/notes/devlog.md", "contains": "plant ID"}
+{"split": "dev", "kind": "paraphrase", "q": "What happens when the plant app isn't confident in its diagnosis?", "file": "plantdoc/notes/devlog.md", "contains": "second photo"}
+{"split": "test", "kind": "paraphrase", "q": "Why doesn't the plant app send photos to a server?", "file": "plantdoc/notes/devlog.md", "contains": "no coverage"}
+{"split": "test", "kind": "paraphrase", "q": "How big is the plant model file after compression?", "file": "plantdoc/notes/devlog.md", "contains": "4.2 MB"}
+{"split": "test", "kind": "keyword", "q": "TensorFlow Lite int8", "file": "plantdoc/notes/devlog.md", "contains": "4.2 MB"}
+{"split": "dev", "kind": "keyword", "q": "MobileNetV3", "file": "plantdoc/notes/devlog.md", "contains": "38 disease"}
+{"split": "dev", "kind": "keyword", "q": "Flutter", "file": "plantdoc/notes/devlog.md", "contains": "without a signal"}
+{"split": "test", "kind": "paraphrase", "q": "Which text recognition engine worked better on shop receipts?", "file": "receiptscan/notes/design.md", "contains": "PaddleOCR"}
+{"split": "test", "kind": "paraphrase", "q": "How does the receipt tool figure out which number is the total?", "file": "receiptscan/notes/design.md", "contains": "largest amount"}
+{"split": "dev", "kind": "paraphrase", "q": "Why are receipt images not stored inside the database?", "file": "receiptscan/notes/design.md", "contains": "9 GB"}
+{"split": "dev", "kind": "paraphrase", "q": "How is a receipt photographed twice detected?", "file": "receiptscan/notes/design.md", "contains": "Hamming"}
+{"split": "test", "kind": "paraphrase", "q": "Why was importing receipts from email dropped?", "file": "receiptscan/notes/design.md", "contains": "endless work"}
+{"split": "test", "kind": "keyword", "q": "perceptual hash", "file": "receiptscan/notes/design.md", "contains": "Hamming"}
+{"split": "dev", "kind": "keyword", "q": "Tesseract thermal paper", "file": "receiptscan/notes/design.md", "contains": "one total in six"}
+{"split": "dev", "kind": "keyword", "q": "SHA-256", "file": "receiptscan/notes/design.md", "contains": "beside it"}
+{"split": "test", "kind": "paraphrase", "q": "How do I stop a payment notification being processed twice?", "file": "invoiceflow/notes/next_steps.md", "contains": "idempotent"}
+{"split": "dev", "kind": "paraphrase", "q": "Why was the quarterly income summary slow?", "file": "invoiceflow/notes/next_steps.md", "contains": "GROUP BY"}
+{"split": "test", "kind": "paraphrase", "q": "Why did an invoice show the wrong typeface for one customer?", "file": "invoiceflow/notes/next_steps.md", "contains": "embedded"}
+{"split": "dev", "kind": "paraphrase", "q": "When are late-payment emails sent?", "file": "invoiceflow/notes/next_steps.md", "contains": "21 days"}
+{"split": "test", "kind": "paraphrase", "q": "How are invoice numbers kept free of gaps?", "file": "invoiceflow/notes/next_steps.md", "contains": "finalized"}
+{"split": "dev", "kind": "paraphrase", "q": "What goes wrong with work logged past midnight?", "file": "invoiceflow/notes/next_steps.md", "contains": "start date"}
+{"split": "dev", "kind": "keyword", "q": "Stripe webhook", "file": "invoiceflow/notes/next_steps.md", "contains": "event ID"}
+{"split": "test", "kind": "keyword", "q": "WeasyPrint", "file": "invoiceflow/notes/next_steps.md", "contains": "HTML template"}
+{"split": "dev", "kind": "paraphrase", "q": "Why did 4K video stutter on the tablet?", "file": "mediabox/notes/runbook.md", "contains": "Quick Sync"}
+{"split": "dev", "kind": "paraphrase", "q": "What is and isn't backed up on the media server?", "file": "mediabox/notes/runbook.md", "contains": "re-ripped"}
+{"split": "test", "kind": "paraphrase", "q": "What made the media server freeze while scanning music?", "file": "mediabox/notes/runbook.md", "contains": "thread count"}
+{"split": "dev", "kind": "paraphrase", "q": "How hot did the media server's disk get and what cooled it?", "file": "mediabox/notes/runbook.md", "contains": "92 mm"}
+{"split": "test", "kind": "paraphrase", "q": "How does family reach the media server from outside the house?", "file": "mediabox/notes/runbook.md", "contains": "Tailscale"}
+{"split": "dev", "kind": "keyword", "q": "Borg Hetzner", "file": "mediabox/notes/runbook.md", "contains": "04:00"}
+{"split": "dev", "kind": "keyword", "q": "TLS-ALPN-01", "file": "mediabox/notes/runbook.md", "contains": "Traefik"}
+{"split": "test", "kind": "keyword", "q": "Jellyfin Navidrome", "file": "mediabox/notes/runbook.md", "contains": "Docker Compose"}
+{"split": "dev", "kind": "paraphrase", "q": "Why can't smart-home gadgets reach my laptop?", "file": "homelab/notes/network.md", "contains": "IoT devices cannot"}
+{"split": "dev", "kind": "paraphrase", "q": "What broke name resolution for the whole house?", "file": "homelab/notes/network.md", "contains": "26 GB"}
+{"split": "test", "kind": "paraphrase", "q": "Why did phones on the VPN fail on big downloads?", "file": "homelab/notes/network.md", "contains": "1380"}
+{"split": "test", "kind": "paraphrase", "q": "Why was the wireless slow on the upper floor?", "file": "homelab/notes/network.md", "contains": "damaged cable"}
+{"split": "dev", "kind": "paraphrase", "q": "What replaced the heavyweight monitoring stack?", "file": "homelab/notes/network.md", "contains": "Uptime Kuma"}
+{"split": "dev", "kind": "keyword", "q": "WireGuard MTU", "file": "homelab/notes/network.md", "contains": "1380"}
+{"split": "dev", "kind": "keyword", "q": "home.arpa", "file": "homelab/notes/network.md", "contains": "Unbound"}
+{"split": "dev", "kind": "keyword", "q": "ntfy", "file": "homelab/notes/network.md", "contains": "each minute"}
+{"split": "test", "kind": "paraphrase", "q": "Why did the space shooter reject Unity?", "file": "starhopper/notes/devlog.md", "contains": "runtime fee"}
+{"split": "dev", "kind": "paraphrase", "q": "Why did players say the ship felt slippery?", "file": "starhopper/notes/devlog.md", "contains": "0.92"}
+{"split": "dev", "kind": "paraphrase", "q": "What fixed the frame rate with lots of bullets on screen?", "file": "starhopper/notes/devlog.md", "contains": "MultiMesh"}
+{"split": "dev", "kind": "paraphrase", "q": "How are save files protected from corruption if the game crashes mid-write?", "file": "starhopper/notes/devlog.md", "contains": "renaming"}
+{"split": "test", "kind": "paraphrase", "q": "Can the space shooter's music be sold on its own?", "file": "starhopper/notes/devlog.md", "contains": "CC0"}
+{"split": "test", "kind": "paraphrase", "q": "How do enemy waves get harder?", "file": "starhopper/notes/devlog.md", "contains": "15%"}
+{"split": "test", "kind": "keyword", "q": "MultiMesh", "file": "starhopper/notes/devlog.md", "contains": "3,000 bullets"}
+{"split": "dev", "kind": "keyword", "q": "FamiTracker", "file": "starhopper/notes/devlog.md", "contains": "chiptune"}
+{"split": "dev", "kind": "paraphrase", "q": "What went wrong on very wide screens?", "file": "pixelquest/notes/release.md", "contains": "32:9"}
+{"split": "test", "kind": "paraphrase", "q": "Why did the speedrun clock run slow on some displays?", "file": "pixelquest/notes/release.md", "contains": "physics steps"}
+{"split": "test", "kind": "paraphrase", "q": "Which controller had its buttons reversed?", "file": "pixelquest/notes/release.md", "contains": "Switch Pro"}
+{"split": "dev", "kind": "paraphrase", "q": "How many wishlists did the game get in its first month?", "file": "pixelquest/notes/release.md", "contains": "1,900"}
+{"split": "dev", "kind": "paraphrase", "q": "How much will the platformer cost at launch?", "file": "pixelquest/notes/release.md", "contains": "14.99"}
+{"split": "dev", "kind": "keyword", "q": "gilrs", "file": "pixelquest/notes/release.md", "contains": "mapping override"}
+{"split": "test", "kind": "keyword", "q": "notarized macOS", "file": "pixelquest/notes/release.md", "contains": "6 minutes"}
+{"split": "test", "kind": "paraphrase", "q": "How often is bike station availability fetched?", "file": "bikeshare/notes/next_steps.md", "contains": "60 seconds"}
+{"split": "dev", "kind": "paraphrase", "q": "How accurate is the free-bikes forecast?", "file": "bikeshare/notes/next_steps.md", "contains": "1.8 bikes"}
+{"split": "test", "kind": "paraphrase", "q": "What caused the bike map server's memory to creep up?", "file": "bikeshare/notes/next_steps.md", "contains": "connection pool"}
+{"split": "test", "kind": "paraphrase", "q": "Why is weather only refreshed every so often?", "file": "bikeshare/notes/next_steps.md", "contains": "1,000 calls"}
+{"split": "test", "kind": "paraphrase", "q": "How long is detailed station history kept before being averaged?", "file": "bikeshare/notes/next_steps.md", "contains": "90 days"}
+{"split": "test", "kind": "keyword", "q": "GBFS", "file": "bikeshare/notes/next_steps.md", "contains": "60 seconds"}
+{"split": "dev", "kind": "keyword", "q": "TimescaleDB", "file": "bikeshare/notes/next_steps.md", "contains": "90 days"}
+{"split": "dev", "kind": "keyword", "q": "SvelteKit", "file": "bikeshare/notes/next_steps.md", "contains": "Go backend"}
+{"split": "dev", "kind": "paraphrase", "q": "How long does the weather station run without sunshine?", "file": "weatherstation/notes/build_log.md", "contains": "3 weeks"}
+{"split": "dev", "kind": "paraphrase", "q": "Why was the midday temperature reading too high?", "file": "weatherstation/notes/build_log.md", "contains": "radiation shield"}
+{"split": "test", "kind": "paraphrase", "q": "Why did the station stop reporting after the router rebooted?", "file": "weatherstation/notes/build_log.md", "contains": "watchdog"}
+{"split": "test", "kind": "paraphrase", "q": "Why was rainfall counted twice?", "file": "weatherstation/notes/build_log.md", "contains": "debounce"}
+{"split": "test", "kind": "paraphrase", "q": "How long are raw sensor readings stored?", "file": "weatherstation/notes/build_log.md", "contains": "1 year"}
+{"split": "test", "kind": "keyword", "q": "BME280", "file": "weatherstation/notes/build_log.md", "contains": "ESP32"}
+{"split": "test", "kind": "keyword", "q": "MQTT Telegraf", "file": "weatherstation/notes/build_log.md", "contains": "InfluxDB"}
+{"split": "test", "kind": "keyword", "q": "PETG", "file": "weatherstation/notes/build_log.md", "contains": "louvred"}
+{"split": "dev", "kind": "paraphrase", "q": "How does recipe search match partial words?", "file": "recipebox/notes/design.md", "contains": "trigram"}
+{"split": "test", "kind": "paraphrase", "q": "How are recipes pulled in from websites?", "file": "recipebox/notes/design.md", "contains": "JSON-LD"}
+{"split": "test", "kind": "paraphrase", "q": "Why is a cup converted differently for different ingredients?", "file": "recipebox/notes/design.md", "contains": "120 g"}
+{"split": "dev", "kind": "paraphrase", "q": "Why wasn't the recipe site built as a single-page app?", "file": "recipebox/notes/design.md", "contains": "four users"}
+{"split": "dev", "kind": "paraphrase", "q": "How is the recipe database backed up?", "file": "recipebox/notes/design.md", "contains": "Litestream"}
+{"split": "dev", "kind": "keyword", "q": "htmx", "file": "recipebox/notes/design.md", "contains": "four users"}
+{"split": "dev", "kind": "keyword", "q": "schema.org JSON-LD", "file": "recipebox/notes/design.md", "contains": "one site in five"}
+{"split": "test", "kind": "paraphrase", "q": "What counts as a blunder in the chess tool?", "file": "chesscoach/notes/next_steps.md", "contains": "200 centipawns"}
+{"split": "dev", "kind": "paraphrase", "q": "Why was the neural network for tagging mistakes abandoned?", "file": "chesscoach/notes/next_steps.md", "contains": "94%"}
+{"split": "test", "kind": "paraphrase", "q": "What made chess analysis six times quicker?", "file": "chesscoach/notes/next_steps.md", "contains": "one engine alive"}
+{"split": "test", "kind": "paraphrase", "q": "How long does it take to analyse a single game?", "file": "chesscoach/notes/next_steps.md", "contains": "40 seconds"}
+{"split": "dev", "kind": "paraphrase", "q": "Where do the chess games come from?", "file": "chesscoach/notes/next_steps.md", "contains": "Lichess"}
+{"split": "test", "kind": "keyword", "q": "Stockfish UCI", "file": "chesscoach/notes/next_steps.md", "contains": "Rust"}
+{"split": "dev", "kind": "keyword", "q": "PGN", "file": "chesscoach/notes/next_steps.md", "contains": "20 games per second"}
+{"split": "dev", "kind": "paraphrase", "q": "Which batteries survive the cold in the trail cameras?", "file": "trailcam/notes/hardware.md", "contains": "lithium"}
+{"split": "dev", "kind": "paraphrase", "q": "Why does the shed computer no longer boot from a memory card?", "file": "trailcam/notes/hardware.md", "contains": "NVMe"}
+{"split": "dev", "kind": "paraphrase", "q": "What caused so many empty photos on windy days?", "file": "trailcam/notes/hardware.md", "contains": "Sunlit grass"}
+{"split": "test", "kind": "paraphrase", "q": "How often are the camera memory cards swapped out?", "file": "trailcam/notes/hardware.md", "contains": "yearly"}
+{"split": "test", "kind": "paraphrase", "q": "What stopped the lens misting up in the morning?", "file": "trailcam/notes/hardware.md", "contains": "rain hood"}
+{"split": "test", "kind": "keyword", "q": "NVMe boot", "file": "trailcam/notes/hardware.md", "contains": "power cuts"}
+{"split": "dev", "kind": "keyword", "q": "AA lithium", "file": "trailcam/notes/hardware.md", "contains": "5 months"}
+{"split": "dev", "kind": "paraphrase", "q": "Why are buses not drawn as HTML elements on the map?", "file": "transitmap/notes/frontend.md", "contains": "12 fps"}
+{"split": "test", "kind": "paraphrase", "q": "Why were WebSockets dropped for live updates?", "file": "transitmap/notes/frontend.md", "contains": "idle connections"}
+{"split": "test", "kind": "paraphrase", "q": "How does the transit map work without a connection?", "file": "transitmap/notes/frontend.md", "contains": "service worker"}
+{"split": "test", "kind": "paraphrase", "q": "What made the map jump when a phone was turned sideways?", "file": "transitmap/notes/frontend.md", "contains": "requestAnimationFrame"}
+{"split": "test", "kind": "paraphrase", "q": "How are route colours made usable for colour-blind people?", "file": "transitmap/notes/frontend.md", "contains": "patterns"}
+{"split": "dev", "kind": "keyword", "q": "PMTiles", "file": "transitmap/notes/frontend.md", "contains": "180 MB"}
+{"split": "test", "kind": "keyword", "q": "server-sent events", "file": "transitmap/notes/frontend.md", "contains": "60 seconds"}
+{"split": "dev", "kind": "paraphrase", "q": "Why did switching the scheduling algorithm reduce daily reviews?", "file": "langcards/notes/devlog.md", "contains": "SM-2"}
+{"split": "dev", "kind": "paraphrase", "q": "How are conflicting reviews from two devices merged?", "file": "langcards/notes/devlog.md", "contains": "later timestamp"}
+{"split": "test", "kind": "paraphrase", "q": "Why did my streak reset when I was abroad?", "file": "langcards/notes/devlog.md", "contains": "UTC"}
+{"split": "test", "kind": "paraphrase", "q": "What made the app hang on a big deck?", "file": "langcards/notes/devlog.md", "contains": "virtualized"}
+{"split": "dev", "kind": "paraphrase", "q": "Why are there no leaderboards?", "file": "langcards/notes/devlog.md", "contains": "rushing"}
+{"split": "test", "kind": "keyword", "q": "FSRS", "file": "langcards/notes/devlog.md", "contains": "140 to 95"}
+{"split": "dev", "kind": "keyword", "q": "Cloudflare Worker D1", "file": "langcards/notes/devlog.md", "contains": "later timestamp"}
+{"split": "test", "kind": "keyword", "q": "Expo", "file": "langcards/notes/devlog.md", "contains": "Portuguese"}

@@ -12,6 +12,10 @@ RRF_K = 10
 # Share of the fused score given to the vector ranking; BM25 gets the rest.
 # Chosen with eval/sweep.py; see docs/retrieval.md.
 VECTOR_WEIGHT = 0.8
+# A query of at most SHORT_QUERY_WORDS content words is usually an exact-term lookup
+# ("WireGuard MTU"), where the embedding has little to go on, so BM25 gets an equal say.
+SHORT_QUERY_WORDS = 3
+SHORT_QUERY_VECTOR_WEIGHT = 0.5
 CANDIDATES = 30
 STOPWORDS = set("a an and are as at be by did do does for from how i in is it my of on or that the "
                 "this to was what when where which who why with".split())
@@ -28,8 +32,16 @@ class Hit:
     score: float
 
 
+def content_words(query: str) -> list[str]:
+    return [t for t in re.findall(r"\w+", query.lower()) if t not in STOPWORDS]
+
+
+def vector_weight_for(query: str) -> float:
+    return SHORT_QUERY_VECTOR_WEIGHT if len(content_words(query)) <= SHORT_QUERY_WORDS else VECTOR_WEIGHT
+
+
 def _bm25(con, query: str, n: int, source: str | None) -> list[int]:
-    toks = [t for t in re.findall(r"\w+", query.lower()) if t not in STOPWORDS]
+    toks = content_words(query)
     if not toks:
         return []
     match = " OR ".join(f'"{t}"' for t in toks)
@@ -69,8 +81,13 @@ def fuse(rankings: list[tuple[float, list[int]]], rrf_k: int = RRF_K) -> dict[in
 
 def search(con: sqlite3.Connection, query: str, k: int = 6, mode: str = "hybrid",
            source: str | None = None, embed_fn=None,
-           vector_weight: float = VECTOR_WEIGHT, rrf_k: int = RRF_K) -> list[Hit]:
-    """mode: 'bm25', 'vector' or 'hybrid'. Vector modes need embed_fn."""
+           vector_weight: float | None = None, rrf_k: int = RRF_K) -> list[Hit]:
+    """mode: 'bm25', 'vector' or 'hybrid'. Vector modes need embed_fn.
+
+    vector_weight=None picks the weight from the query's length; pass a number to force one.
+    """
+    if vector_weight is None:
+        vector_weight = vector_weight_for(query)
     rankings = []
     if mode in ("bm25", "hybrid"):
         rankings.append((1.0 - vector_weight if mode == "hybrid" else 1.0,

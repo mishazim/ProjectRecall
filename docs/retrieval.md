@@ -6,10 +6,11 @@ settings have the values they do. The code is in `src/recall/search.py`.
 ## Step 1: keyword ranking
 
 The question is lowercased and split into words. Common words such as "the", "how" and "why"
-are dropped, because they match almost every chunk and say nothing about the topic.
+are dropped, because they match almost every chunk and say nothing about the topic. What is
+left are the question's **content words**.
 
-The remaining words are joined with `OR` and sent to SQLite's FTS5 index. A chunk qualifies
-if it contains **any** of the words, and FTS5 orders the qualifying chunks by BM25 score. The
+The content words are joined with `OR` and sent to SQLite's FTS5 index. A chunk qualifies if
+it contains **any** of the words, and FTS5 orders the qualifying chunks by BM25 score. The
 top 30 are kept.
 
 A chunk that contains none of the words is not in this list at all. That is common for
@@ -34,22 +35,27 @@ score = (1 - w) / (k + keyword position)  +  w / (k + vector position)
 
 - *position* is 1 for the top chunk of a list, 2 for the next, and so on,
 - a chunk that is missing from a list gets nothing from that list,
-- `w` is `VECTOR_WEIGHT`, the share of the score given to the vector list. It is **0.8**,
-- `k` is `RRF_K`, which controls how fast the reward falls as position drops. It is **10**.
+- `k` is `RRF_K`, which controls how fast the reward falls as position drops. It is **10**,
+- `w` is the share of the score given to the vector list. It depends on the question:
+
+| Question | `w` | Constant |
+| --- | --- | --- |
+| More than 3 content words | **0.8** | `VECTOR_WEIGHT` |
+| 3 content words or fewer | **0.5** | `SHORT_QUERY_VECTOR_WEIGHT` |
 
 The chunks with the highest fused scores are returned.
 
 ### Why not equal weights and the usual k = 60
 
 Plain RRF uses equal weights and `k = 60`, a value from the original research paper. On this
-project's eval that setup ranked the right chunk first for 75.0% of the paraphrased
-questions, while vector search alone managed 92.9%. Adding keyword search made results worse.
+project's paraphrased dev questions that setup ranks the right chunk first 63.5% of the time,
+while vector search alone manages 77.8%. Adding keyword search makes results worse.
 
 The cause shows up in a small example. Take a paraphrased question where:
 
 - chunk **A** is the right answer. It is first in the vector list and shares no words with
   the question, so it is absent from the keyword list.
-- chunk **B** is unrelated but shares one word with the question. It is first in the short
+- chunk **B** is unrelated but shares one word with the question. It is first in the
   keyword list and 30th in the vector list.
 
 | Settings | A's score | B's score | Winner |
@@ -67,53 +73,87 @@ Two things go wrong in the first row:
    a single shared word is enough to overtake the best semantic match.
 
 A smaller `k` makes the top positions count for much more than the tail. A higher vector
-weight reflects that most questions put to a notes search are natural-language questions,
-where the vector list is the more reliable of the two.
+weight reflects that for a natural-language question the vector list is the more reliable of
+the two.
 
-### Keyword matches still matter
+### Why short questions get a different weight
 
-The weighting does not switch keyword search off. With the current settings, a chunk that is
-first in the keyword list beats a top vector hit that has no keyword match, as long as it is
-also in the top four of the vector list:
+A short query such as `WireGuard MTU` or `PGN` is usually a lookup of an exact term. Keyword
+search is at its best there: on the dev questions it ranks the right chunk first for every
+exact-term query. Vector search is at its worst, because one or two words give the embedding
+model little meaning to work with (77.8% on the same queries).
 
-| Chunk | Keyword position | Vector position | Score |
+With `w = 0.8` for every question, the hybrid inherits that weakness and gets only 83.3% of
+exact-term queries right. So queries of three content words or fewer use `w = 0.5`. At equal
+weights with `k = 10`, the top keyword match beats a top vector hit that has no keyword match
+as long as it appears anywhere in the vector list:
+
+| Chunk | Keyword position | Vector position | Score at `w = 0.5` |
 | --- | --- | --- | --- |
-| Top vector hit, no keyword match | none | 1 | 0.8/11 = 0.0727 |
-| Exact-term match | 1 | 4 | 0.2/11 + 0.8/14 = 0.0753 |
+| Top vector hit, no keyword match | none | 1 | 0.5/11 = 0.0455 |
+| Exact-term match | 1 | 30 | 0.5/11 + 0.5/40 = 0.0580 |
 
-This is what rescues short exact-term queries such as `NUT` or `Plaid`, where the embedding
-has little to work with and the right chunk sits a few places down the vector list.
+Longer questions keep `w = 0.8`. Even there keyword search still has a say: a chunk that is
+first in the keyword list overtakes such a top vector hit when it is also in the top four of
+the vector list (0.2/11 + 0.8/14 = 0.0753, against 0.0727).
+
+Query length is a blunt signal. A short question can be a paraphrase ("certs not renewing"),
+and a long one can hinge on one exact term. The rule is kept because it is simple, costs
+nothing at query time, and helps on the dev questions without hurting any paraphrased one.
 
 ## How the settings were chosen
 
-`eval/sweep.py` runs the eval for every combination of vector weight and `k` and prints the
-results split by question kind. This is hit@1 on the sample corpus:
+The questions in `eval/golden.jsonl` are divided into a **dev** split, used for tuning, and a
+held-out **test** split, used only to report the final numbers. `eval/sweep.py` runs every
+combination of settings on the 99 dev questions. [Evaluation](evaluation.md) describes the
+splits.
 
-| `k` | Vector weight | All (43) | Paraphrase (28) | Keyword (15) |
+First, one weight for all questions. This is hit@1 on dev:
+
+| `k` | Vector weight | All (99) | Paraphrase (63) | Keyword (36) |
 | --- | --- | --- | --- | --- |
-| 60 | 0.5 (plain RRF) | 83.7% | 75.0% | 100.0% |
-| 60 | 0.8 | 90.7% | 85.7% | 100.0% |
-| 60 | 0.9 | 93.0% | 89.3% | 100.0% |
-| 20 | 0.9 | 95.3% | 96.4% | 93.3% |
-| **10** | **0.8** | **95.3%** | **96.4%** | **93.3%** |
-| 10 | 0.9 | 95.3% | 96.4% | 93.3% |
-| 5 | 0.8 | 95.3% | 96.4% | 93.3% |
-| any | 1.0 (vector only) | 90.7% | 92.9% | 86.7% |
-| any | 0.0 (keyword only) | 79.1% | 67.9% | 100.0% |
+| 60 | 0.5 (plain RRF) | 75.8% | 63.5% | 97.2% |
+| 60 | 0.8 | 80.8% | 76.2% | 88.9% |
+| 20 | 0.7 | 81.8% | 77.8% | 88.9% |
+| **10** | **0.8** | **81.8%** | **81.0%** | **83.3%** |
+| 10 | 0.9 | 79.8% | 79.4% | 80.6% |
+| 5 | 0.7 | 81.8% | 81.0% | 83.3% |
+| any | 1.0 (vector only) | 77.8% | 77.8% | 77.8% |
 
-Several settings tie on hit@1. `k = 10` with weight 0.8 was picked because it also has the
-best MRR@5 of the sweep (0.973), and its neighbours (weight 0.9, or `k = 5`) score the
-same on hit@1, so the choice does not sit on a knife edge.
+Several settings tie at 81.8%, and their MRR@5 values are within 0.004 of each other, which
+is less than one question's worth. `k = 10` with weight 0.8 is among the tied leaders and has
+the joint-best paraphrase score, so it stays.
 
-Treat the exact values with caution. They were tuned on the same 43 questions they are
-reported on, over a corpus of 35 chunks, and the gap between the best hybrid setting and
-vector-only search is two questions. The direction is well supported: weight the vector list
-more heavily and use a small `k`. The second decimal place is not. See
-[Evaluation](evaluation.md#limits-of-this-eval).
+The table also shows the trade-off a single weight cannot escape: every step toward the
+vector list helps paraphrases and hurts exact-term queries. The short-query rule addresses
+that. With long questions fixed at 0.8 and `k = 10`:
+
+| Short means at most | Short-query weight | All (99) | Paraphrase (63) | Keyword (36) |
+| --- | --- | --- | --- | --- |
+| no rule | | 81.8% | 81.0% | 83.3% |
+| 2 words | 0.5 | 85.9% | 81.0% | 94.4% |
+| **3 words** | **0.5** | **86.9%** | **81.0%** | **97.2%** |
+| 3 words | 0.3 | 86.9% | 81.0% | 97.2% |
+| 3 words | 0.6 | 84.8% | 81.0% | 91.7% |
+| 4 words | 0.5 | 84.8% | 77.8% | 97.2% |
+
+Three words with weight 0.5 ties for the best result. Weight 0.3 scores the same; 0.5 was
+chosen as the smaller departure from the default. Stretching the rule to four words starts
+to catch real paraphrased questions and costs accuracy there.
+
+Two cautions:
+
+- These tables are dev numbers. Settings chosen on a set of questions look better on that set
+  than they really are. The honest figures are the test-split results in
+  [Evaluation](evaluation.md#current-results).
+- The eval's exact-term queries are all short and its paraphrased questions mostly long,
+  because that is how they were written. The length rule fits that pattern neatly. Real
+  queries will be more mixed, so expect a smaller gain in practice.
 
 To try other values without editing code, `search()` accepts `vector_weight` and `rrf_k`
-arguments. To change the defaults, edit the constants at the top of `search.py`, then re-run
-the eval.
+arguments; passing `vector_weight` turns the length rule off for that call. To change the
+defaults, edit the constants at the top of `search.py`, re-run the sweep, then re-run the
+eval.
 
 ## Search modes
 
@@ -126,12 +166,13 @@ the eval.
 ## Known limits
 
 - **No stemming.** The keyword index treats "renew" and "renewing" as different words.
-  SQLite's Porter stemmer was tried: it found more of the right chunks, but also more wrong
-  ones, and the result on the current eval was a wash. It is worth another look once the eval
-  is larger.
+  SQLite's Porter stemmer was tried on the dev questions. It improved keyword search on its
+  own (hit@1 from 67.7% to 70.7%) but the hybrid result was one question worse, so it was
+  left out.
 - **No reranker.** A reranking model that reads the question together with each candidate
   chunk would likely improve the ordering further, at the cost of speed and another local
-  model.
+  model. Paraphrased questions are where the remaining errors are.
+- **Query length is a crude stand-in for query type.** See above.
 - **Brute-force vector scan.** Every search loads all vectors from SQLite. That is fine for
   thousands of chunks and would need an approximate index for millions.
 - **A fixed stopword list.** It is English-only and hand-written.

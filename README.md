@@ -49,24 +49,28 @@ claude mcp add --scope user project-recall -- <repo>\.venv\Scripts\python.exe -m
 
 ## Evaluation
 
-`python eval/run_eval.py` indexes `sample_corpus/` (five invented projects, 35 chunks) and scores
-43 questions from `eval/golden.jsonl`: 28 paraphrased questions and 15 exact-term queries. A
-question is answered at rank *r* if the *r*-th chunk comes from the expected file and contains
-the expected text.
+`python eval/run_eval.py` indexes `sample_corpus/` (16 invented projects with deliberately
+overlapping topics, 148 chunks) and scores questions from `eval/golden.jsonl`. A question is
+answered at rank *r* if the *r*-th chunk comes from the expected file and contains the
+expected text.
+
+Fusion settings were tuned on 99 dev questions. The table is the held-out test split: 59
+questions (42 paraphrased, 17 exact-term), assigned by hash and scored once, after the
+settings were fixed.
 
 | Mode | hit@1 | hit@3 | hit@5 | MRR@5 |
 | --- | --- | --- | --- | --- |
-| BM25 | 74.4% | 79.1% | 83.7% | 0.774 |
-| Vector | 90.7% | 97.7% | 97.7% | 0.938 |
-| Hybrid (weighted RRF) | 95.3% | 100.0% | 100.0% | 0.973 |
+| BM25 | 67.8% | 78.0% | 84.7% | 0.735 |
+| Vector | 88.1% | 96.6% | 98.3% | 0.921 |
+| Hybrid (weighted RRF) | 91.5% | 96.6% | 100.0% | 0.943 |
 
-BM25 is perfect on exact terms and weak on paraphrases (60.7% hit@1); vector search is the
-reverse (86.7% hit@1 on exact terms). The hybrid weights the vector ranking at 0.8 with an RRF
-constant of 10. Plain RRF (equal weights, k = 60) scored 83.7% hit@1 on the same questions,
-below vector search alone.
+Hybrid hit@1 has a 95% interval of 81.6% to 96.3%. It beats BM25 on 19 questions and loses
+on none. Against vector search it is ahead on average but level question by question (2
+better, 2 worse), so this eval does not show hybrid beating vector search; it does show
+hybrid as the only mode that puts the answer in the top five every time.
 
-The fusion settings were tuned on these same 43 questions with `eval/sweep.py`, and the corpus
-is small, so read the hybrid row as an upper estimate. See
+Plain RRF (equal weights, k = 60) scored below vector search alone. The fix was a small k, a
+vector weight of 0.8, and equal weights for short exact-term queries. See
 [docs/retrieval.md](docs/retrieval.md) and [docs/evaluation.md](docs/evaluation.md).
 
 ## Tests

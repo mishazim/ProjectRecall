@@ -23,3 +23,58 @@ public = true
 name = "TransitMap"
 path = "transitmap"
 public = true
+
+[[sources]]
+name = "BirdSong"
+path = "birdsong"
+public = true
+
+[[sources]]
+name = "PlantDoc"
+path = "plantdoc"
+public = true
+
+[[sources]]
+name = "ReceiptScan"
+path = "receiptscan"
+public = true
+
+[[sources]]
+name = "InvoiceFlow"
+path = "invoiceflow"
+public = true
+
+[[sources]]
+name = "MediaBox"
+path = "mediabox"
+public = true
+
+[[sources]]
+name = "StarHopper"
+path = "starhopper"
+public = true
+
+[[sources]]
+name = "BikeShare"
+path = "bikeshare"
+public = true
+
+[[sources]]
+name = "WeatherStation"
+path = "weatherstation"
+public = true
+
+[[sources]]
+name = "RecipeBox"
+path = "recipebox"
+public = true
+
+[[sources]]
+name = "ChessCoach"
+path = "chesscoach"
+public = true
+
+[[sources]]
+name = "LangCards"
+path = "langcards"
+public = true

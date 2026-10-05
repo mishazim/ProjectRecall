@@ -2,7 +2,7 @@ from recall.chunker import chunk_markdown
 from recall.config import Config, Source
 from recall.guard import staged_problems
 from recall.indexer import build
-from recall.search import VECTOR_WEIGHT, fuse, search
+from recall.search import SHORT_QUERY_VECTOR_WEIGHT, VECTOR_WEIGHT, fuse, search, vector_weight_for
 from recall.store import connect
 
 NOTE = """# Rover
@@ -73,3 +73,10 @@ def test_fusion_keeps_a_top_vector_hit_above_chunks_that_are_mediocre_in_both_li
 def test_fusion_promotes_a_keyword_match_that_vector_search_ranked_third():
     scores = fuse([(1 - VECTOR_WEIGHT, [9]), (VECTOR_WEIGHT, [1, 2, 9])])
     assert max(scores, key=scores.get) == 9
+
+
+def test_short_queries_give_keyword_search_an_equal_say():
+    assert vector_weight_for("WireGuard MTU") == SHORT_QUERY_VECTOR_WEIGHT
+    # Stopwords do not count towards the length.
+    assert vector_weight_for("what is the MTU for WireGuard?") == SHORT_QUERY_VECTOR_WEIGHT
+    assert vector_weight_for("why did phones on the VPN fail on big downloads?") == VECTOR_WEIGHT

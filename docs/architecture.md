@@ -18,7 +18,7 @@ ProjectRecall/
 │   ├── cli.py          the `recall` command
 │   └── guard.py        pre-commit check for private content
 ├── eval/               search-quality measurement on the sample corpus
-├── sample_corpus/      five invented projects, safe to publish
+├── sample_corpus/      sixteen invented projects, safe to publish
 ├── tests/              unit tests
 ├── docs/               this documentation
 └── .githooks/          the pre-commit hook that runs the guard
@@ -133,7 +133,7 @@ flowchart TD
     q([Question]) --> kw["BM25: top 30 chunks by keyword match"]
     q --> eq["Embed the question"]
     eq --> vs["Vector: top 30 chunks by cosine similarity"]
-    kw --> fuse["Weighted reciprocal rank fusion"]
+    kw --> fuse["Weighted reciprocal rank fusion<br/>(weights depend on query length)"]
     vs --> fuse
     fuse --> top["Take the best k"]
     top --> out["Return source, path, line, breadcrumb, text"]
@@ -165,7 +165,7 @@ database file is staged, or if any added line matches a line from a privately in
 ## Tests
 
 `tests/test_core.py` covers chunking and breadcrumbs, secret-file skipping, incremental
-indexing, keyword search, the fusion arithmetic, and the commit guard. None of the tests need
+indexing, keyword search, the fusion arithmetic, the short-query rule, and the commit guard. None of the tests need
 Ollama.
 
 ```

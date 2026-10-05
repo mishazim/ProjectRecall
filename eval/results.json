@@ -1,78 +1,218 @@
 {
-  "bm25": {
-    "all": {
-      "hit@1": 0.7441860465116279,
-      "hit@3": 0.7906976744186046,
-      "hit@5": 0.8372093023255814,
-      "mrr@5": 0.7740310077519379
+  "dev": {
+    "bm25": {
+      "all": {
+        "n": 99,
+        "hit@1": 0.6767676767676768,
+        "hit@3": 0.7777777777777778,
+        "hit@5": 0.8080808080808081,
+        "mrr@5": 0.7276094276094276
+      },
+      "paraphrase": {
+        "n": 63,
+        "hit@1": 0.49206349206349204,
+        "hit@3": 0.6507936507936508,
+        "hit@5": 0.6984126984126984,
+        "mrr@5": 0.5719576719576719
+      },
+      "keyword": {
+        "n": 36,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@5": 1.0
+      },
+      "misses": [
+        "What image resolution did I settle on and why not go bigger?",
+        "When does the daily email go out?",
+        "How are transactions sorted into categories now?",
+        "What happens to a transaction the model is unsure about?",
+        "How do I avoid counting the same purchase twice?",
+        "Why didn't I connect directly to the bank through an aggregator?",
+        "How much usable storage does the file server have?",
+        "Why did HTTPS certs fail to renew?",
+        "How long did rebuilding the array take after swapping the disk?",
+        "Can I sell the game's music separately?",
+        "How often is the bus location feed fetched?",
+        "Why did the server run out of RAM?",
+        "When are late-payment emails sent?",
+        "How hot did the media server's disk get and what cooled it?",
+        "Why can't smart-home gadgets reach my laptop?",
+        "What went wrong on very wide screens?",
+        "How long does the weather station run without sunshine?",
+        "Which batteries survive the cold in the trail cameras?",
+        "What caused so many empty photos on windy days?"
+      ]
     },
-    "paraphrase": {
-      "hit@1": 0.6071428571428571,
-      "hit@3": 0.6785714285714286,
-      "hit@5": 0.75,
-      "mrr@5": 0.6529761904761904
+    "vector": {
+      "all": {
+        "n": 99,
+        "hit@1": 0.7777777777777778,
+        "hit@3": 0.9393939393939394,
+        "hit@5": 0.9494949494949495,
+        "mrr@5": 0.8577441077441077
+      },
+      "paraphrase": {
+        "n": 63,
+        "hit@1": 0.7777777777777778,
+        "hit@3": 0.9682539682539683,
+        "hit@5": 0.9682539682539683,
+        "mrr@5": 0.8703703703703703
+      },
+      "keyword": {
+        "n": 36,
+        "hit@1": 0.7777777777777778,
+        "hit@3": 0.8888888888888888,
+        "hit@5": 0.9166666666666666,
+        "mrr@5": 0.8356481481481483
+      },
+      "misses": [
+        "What happens to a transaction the model is unsure about?",
+        "Why did the server run out of RAM?",
+        "NUT",
+        "GTFS-Realtime",
+        "SvelteKit"
+      ]
     },
-    "keyword": {
-      "hit@1": 1.0,
-      "hit@3": 1.0,
-      "hit@5": 1.0,
-      "mrr@5": 1.0
+    "hybrid": {
+      "all": {
+        "n": 99,
+        "hit@1": 0.8686868686868687,
+        "hit@3": 0.9797979797979798,
+        "hit@5": 0.98989898989899,
+        "mrr@5": 0.9195286195286195
+      },
+      "paraphrase": {
+        "n": 63,
+        "hit@1": 0.8095238095238095,
+        "hit@3": 0.9682539682539683,
+        "hit@5": 0.9841269841269841,
+        "mrr@5": 0.8814814814814815
+      },
+      "keyword": {
+        "n": 36,
+        "hit@1": 0.9722222222222222,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@5": 0.9861111111111112
+      },
+      "misses": [
+        "What happens to a transaction the model is unsure about?"
+      ],
+      "hit@1_interval": [
+        0.7882011546038707,
+        0.9216283307405815
+      ]
     },
-    "ms_per_query": 0.2,
-    "misses": [
-      "What image resolution did I settle on and why not go bigger?",
-      "How are transactions sorted into categories now?",
-      "What happens to a transaction the model is unsure about?",
-      "How do I avoid counting the same purchase twice?",
-      "Why didn't I connect directly to the bank through an aggregator?",
-      "Why did HTTPS certs fail to renew?",
-      "How long did rebuilding the array take after swapping the disk?"
-    ]
+    "hybrid_vs_vector": {
+      "better": 14,
+      "worse": 5,
+      "same": 80
+    },
+    "hybrid_vs_bm25": {
+      "better": 30,
+      "worse": 1,
+      "same": 68
+    }
   },
-  "vector": {
-    "all": {
-      "hit@1": 0.9069767441860465,
-      "hit@3": 0.9767441860465116,
-      "hit@5": 0.9767441860465116,
-      "mrr@5": 0.937984496124031
+  "test": {
+    "bm25": {
+      "all": {
+        "n": 59,
+        "hit@1": 0.6779661016949152,
+        "hit@3": 0.7796610169491526,
+        "hit@5": 0.847457627118644,
+        "mrr@5": 0.7347457627118644
+      },
+      "paraphrase": {
+        "n": 42,
+        "hit@1": 0.5476190476190477,
+        "hit@3": 0.6904761904761905,
+        "hit@5": 0.7857142857142857,
+        "mrr@5": 0.6273809523809524
+      },
+      "keyword": {
+        "n": 17,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@5": 1.0
+      },
+      "misses": [
+        "Which two birds did the classifier mix up, and what helped?",
+        "How fast does the bird classifier run on the small Pi?",
+        "Why doesn't the plant app send photos to a server?",
+        "Why was importing receipts from email dropped?",
+        "How do I stop a payment notification being processed twice?",
+        "What made the media server freeze while scanning music?",
+        "Can the space shooter's music be sold on its own?",
+        "How often is bike station availability fetched?",
+        "How long is detailed station history kept before being averaged?"
+      ]
     },
-    "paraphrase": {
-      "hit@1": 0.9285714285714286,
-      "hit@3": 1.0,
-      "hit@5": 1.0,
-      "mrr@5": 0.9583333333333334
+    "vector": {
+      "all": {
+        "n": 59,
+        "hit@1": 0.8813559322033898,
+        "hit@3": 0.9661016949152542,
+        "hit@5": 0.9830508474576272,
+        "mrr@5": 0.9214689265536722
+      },
+      "paraphrase": {
+        "n": 42,
+        "hit@1": 0.8571428571428571,
+        "hit@3": 0.9761904761904762,
+        "hit@5": 1.0,
+        "mrr@5": 0.9134920634920634
+      },
+      "keyword": {
+        "n": 17,
+        "hit@1": 0.9411764705882353,
+        "hit@3": 0.9411764705882353,
+        "hit@5": 0.9411764705882353,
+        "mrr@5": 0.9411764705882353
+      },
+      "misses": [
+        "MultiMesh"
+      ]
     },
-    "keyword": {
-      "hit@1": 0.8666666666666667,
-      "hit@3": 0.9333333333333333,
-      "hit@5": 0.9333333333333333,
-      "mrr@5": 0.9
+    "hybrid": {
+      "all": {
+        "n": 59,
+        "hit@1": 0.9152542372881356,
+        "hit@3": 0.9661016949152542,
+        "hit@5": 1.0,
+        "mrr@5": 0.9426553672316383
+      },
+      "paraphrase": {
+        "n": 42,
+        "hit@1": 0.8809523809523809,
+        "hit@3": 0.9523809523809523,
+        "hit@5": 1.0,
+        "mrr@5": 0.9194444444444443
+      },
+      "keyword": {
+        "n": 17,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@5": 1.0
+      },
+      "misses": [],
+      "hit@1_interval": [
+        0.8164797538583944,
+        0.9632585086938003
+      ]
     },
-    "ms_per_query": 21.5,
-    "misses": [
-      "GTFS-Realtime"
-    ]
-  },
-  "hybrid": {
-    "all": {
-      "hit@1": 0.9534883720930233,
-      "hit@3": 1.0,
-      "hit@5": 1.0,
-      "mrr@5": 0.9728682170542636
+    "hybrid_vs_vector": {
+      "better": 2,
+      "worse": 2,
+      "same": 55
     },
-    "paraphrase": {
-      "hit@1": 0.9642857142857143,
-      "hit@3": 1.0,
-      "hit@5": 1.0,
-      "mrr@5": 0.9761904761904763
-    },
-    "keyword": {
-      "hit@1": 0.9333333333333333,
-      "hit@3": 1.0,
-      "hit@5": 1.0,
-      "mrr@5": 0.9666666666666667
-    },
-    "ms_per_query": 21.9,
-    "misses": []
+    "hybrid_vs_bm25": {
+      "better": 19,
+      "worse": 0,
+      "same": 40
+    }
   }
 }
