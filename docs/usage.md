@@ -69,6 +69,45 @@ Check what is indexed:
 .venv\Scripts\recall status
 ```
 
+## Keep the index fresh automatically
+
+Nothing watches your files. The index changes only when `recall index` runs, so new and
+edited notes are invisible to search until then.
+
+`scripts\nightly_index.ps1` is meant for a scheduled task. It starts Ollama if needed, runs
+`recall index`, and appends one line per run to `%LOCALAPPDATA%\ProjectRecall\nightly_index.log`.
+
+Register a task that wakes the computer at 03:00 every day (run once, in PowerShell):
+
+```powershell
+$script = "<repo>\scripts\nightly_index.ps1"
+$action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$script`""
+$trigger = New-ScheduledTaskTrigger -Daily -At 3am
+$settings = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 30)
+Register-ScheduledTask -TaskName "ProjectRecall_NightlyIndex" -Action $action -Trigger $trigger -Settings $settings
+```
+
+How it behaves:
+
+| Situation at 03:00 | What happens |
+| --- | --- |
+| Computer asleep | It wakes, indexes, and goes back to sleep |
+| Computer awake (in use, or running a long job) | It indexes and stays awake |
+| Woken by the task, but someone used the keyboard or mouse in the last 5 minutes | It indexes and stays awake |
+| Computer off or hibernating | The run is skipped and happens at the next sign-in instead, without sleeping |
+
+The script only sleeps the computer when the system log shows it resumed from sleep in the
+10 minutes before the run. Waking needs "Allow wake timers" enabled in the Windows power
+plan, and the task runs only while you are signed in (a locked screen is fine).
+
+To run it by hand without any chance of sleeping:
+
+```
+powershell -ExecutionPolicy Bypass -File scripts\nightly_index.ps1 -NoSleep
+```
+
+To remove the task: `Unregister-ScheduledTask -TaskName ProjectRecall_NightlyIndex`.
+
 ## Search from the command line
 
 ```

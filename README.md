@@ -78,3 +78,7 @@ vector weight of 0.8, and equal weights for short exact-term queries. See
 ```
 .venv\Scripts\python -m pytest
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
