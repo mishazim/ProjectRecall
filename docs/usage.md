@@ -94,7 +94,8 @@ computer back to sleep, and it does so for every scheduled task that wakes the c
 not only this one. Register it once:
 
 ```
-powershell -ExecutionPolicy Bypass -File scriptsegister_sleep_after_wake.ps1
+powershell -ExecutionPolicy Bypass -File scripts
+egister_sleep_after_wake.ps1
 ```
 
 That creates a task named `SleepAfterWakeTasks` that starts each time the computer resumes
@@ -102,13 +103,19 @@ from sleep. It sleeps the computer again only when all three of these are true:
 
 - the wake was caused by a scheduled task's wake timer, not by a person;
 - no wake-capable scheduled task is still running;
-- nobody has used the keyboard or mouse since the wake.
+- nobody has signed in since the wake.
+
+While the computer is still on the lock screen, keyboard and mouse activity is ignored, so a
+pet walking over the keyboard does not keep it awake. If Windows is set not to ask for
+sign-in on wake, there is no lock screen to go by, and any keyboard or mouse use counts as a
+person.
 
 | Situation at 03:00 | What happens |
 | --- | --- |
 | Computer asleep | It wakes, indexes, and goes back to sleep about a minute later |
 | Computer awake (in use, or running a long job) | It indexes and stays awake |
-| Woken by the task, then someone starts using it | It indexes and stays awake |
+| Woken by the task, then someone signs in | It indexes and stays awake |
+| Woken by the task, keys pressed on the lock screen | It indexes and goes back to sleep |
 | Computer off or hibernating | The run is skipped and happens at the next sign-in instead, without sleeping |
 
 A computer that was already awake never resumes, so the sleep script does not run at all and

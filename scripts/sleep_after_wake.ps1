@@ -6,7 +6,11 @@
 # It sleeps the computer only when all of these hold:
 #   - the last wake was caused by a wake timer (a scheduled task), not by a person;
 #   - no wake-capable scheduled task is still running;
-#   - nobody has used the keyboard or mouse since the wake.
+#   - nobody has signed in since the wake.
+# "Signed in" means the lock screen is gone. While the computer is still on the lock
+# screen, keyboard and mouse activity is ignored: a cat on the keyboard cannot unlock
+# it, so it should not keep it awake either. If Windows is set not to lock on wake,
+# there is no lock screen to go by and any keyboard or mouse use counts as a person.
 # A computer that was already awake never resumes, so this never runs and a long job
 # or a person at the desk is left alone.
 #
@@ -27,6 +31,19 @@ Add-Type -Namespace SleepAfterWake -Name Native -MemberDefinition @'
 [DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint flags);
 [DllImport("user32.dll")] public static extern bool GetLastInputInfo(ref LASTINPUTINFO info);
 [StructLayout(LayoutKind.Sequential)] public struct LASTINPUTINFO { public uint cbSize; public uint dwTime; }
+[DllImport("user32.dll")] public static extern IntPtr OpenInputDesktop(uint flags, bool inherit, uint access);
+[DllImport("user32.dll")] public static extern bool CloseDesktop(IntPtr h);
+[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern bool GetUserObjectInformation(IntPtr h, int index, System.Text.StringBuilder info, int len, out int needed);
+// "Default" is the normal desktop. On the lock screen input goes to another desktop,
+// which this process cannot open or which has a different name.
+public static string InputDesktopName() {
+    IntPtr h = OpenInputDesktop(0, false, 0x0001);
+    if (h == IntPtr.Zero) return "";
+    System.Text.StringBuilder sb = new System.Text.StringBuilder(256); int needed;
+    bool ok = GetUserObjectInformation(h, 2, sb, 512, out needed);
+    CloseDesktop(h);
+    return ok ? sb.ToString() : "";
+}
 public static double IdleSeconds() {
     LASTINPUTINFO info = new LASTINPUTINFO();
     info.cbSize = (uint)Marshal.SizeOf(info);
@@ -59,6 +76,11 @@ function Get-RunningWakeTasks {
     Get-ScheduledTask | Where-Object {
         $_.State -eq 'Running' -and $_.Settings.WakeToRun -and $_.TaskName -ne $self
     } | ForEach-Object TaskName
+}
+
+function Test-Locked {
+    ([SleepAfterWake.Native]::InputDesktopName() -ne 'Default') -or
+        [bool](Get-Process LogonUI -ErrorAction SilentlyContinue)
 }
 
 function Test-UserActiveSince($resume) {
@@ -97,8 +119,9 @@ while ($true) {
     # its own copy of this script; this one is out of date.
     $latest = Get-ResumeTime
     if ($latest -and $latest -gt $resume -and -not $AssumeTimerWake) { break }
-    if (Test-UserActiveSince $resume) {
-        Write-Log 'keyboard or mouse used since the wake; leaving the computer on'
+    $locked = Test-Locked
+    if (-not $locked -and (Test-UserActiveSince $resume)) {
+        Write-Log 'someone has signed in and is using the computer; leaving it on'
         break
     }
     $running = @(Get-RunningWakeTasks)
@@ -106,6 +129,7 @@ while ($true) {
     $quiet = if ($running.Count) { 0 } else { $quiet + 1 }
     if ($quiet -ge $quietPolls) {
         $ran = if ($seen.Count) { $seen -join ', ' } else { 'none still running when checked' }
+        $ran += if ($locked) { '; still on the lock screen' } else { '; unlocked but untouched' }
         if ($DryRun) {
             Write-Log "dry run: would sleep now (tasks seen: $ran)"
         } else {
