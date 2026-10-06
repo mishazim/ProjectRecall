@@ -87,26 +87,45 @@ $settings = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -Executi
 Register-ScheduledTask -TaskName "ProjectRecall_NightlyIndex" -Action $action -Trigger $trigger -Settings $settings
 ```
 
-How it behaves:
+### Going back to sleep afterwards
+
+The index script only indexes. A second script, `scripts\sleep_after_wake.ps1`, puts the
+computer back to sleep, and it does so for every scheduled task that wakes the computer,
+not only this one. Register it once:
+
+```
+powershell -ExecutionPolicy Bypass -File scriptsegister_sleep_after_wake.ps1
+```
+
+That creates a task named `SleepAfterWakeTasks` that starts each time the computer resumes
+from sleep. It sleeps the computer again only when all three of these are true:
+
+- the wake was caused by a scheduled task's wake timer, not by a person;
+- no wake-capable scheduled task is still running;
+- nobody has used the keyboard or mouse since the wake.
 
 | Situation at 03:00 | What happens |
 | --- | --- |
-| Computer asleep | It wakes, indexes, and goes back to sleep |
+| Computer asleep | It wakes, indexes, and goes back to sleep about a minute later |
 | Computer awake (in use, or running a long job) | It indexes and stays awake |
-| Woken by the task, but someone used the keyboard or mouse in the last 5 minutes | It indexes and stays awake |
+| Woken by the task, then someone starts using it | It indexes and stays awake |
 | Computer off or hibernating | The run is skipped and happens at the next sign-in instead, without sleeping |
 
-The script only sleeps the computer when the system log shows it resumed from sleep in the
-10 minutes before the run. Waking needs "Allow wake timers" enabled in the Windows power
-plan, and the task runs only while you are signed in (a locked screen is fine).
+A computer that was already awake never resumes, so the sleep script does not run at all and
+cannot interrupt a long job. Each decision is logged, with its reason, to
+`%LOCALAPPDATA%\ProjectRecall\sleep_after_wake.log`.
 
-To run it by hand without any chance of sleeping:
+Waking needs "Allow wake timers" enabled in the Windows power plan, and both tasks run only
+while you are signed in (a locked screen is fine).
+
+To see what the sleep script would decide without sleeping:
 
 ```
-powershell -ExecutionPolicy Bypass -File scripts\nightly_index.ps1 -NoSleep
+powershell -ExecutionPolicy Bypass -File scripts\sleep_after_wake.ps1 -DryRun -AssumeTimerWake
 ```
 
-To remove the task: `Unregister-ScheduledTask -TaskName ProjectRecall_NightlyIndex`.
+To remove the tasks: `Unregister-ScheduledTask -TaskName ProjectRecall_NightlyIndex` and
+`Unregister-ScheduledTask -TaskName SleepAfterWakeTasks`.
 
 ## Search from the command line
 
