@@ -106,9 +106,16 @@ from sleep. It sleeps the computer again only when all three of these are true:
 - nobody has signed in since the wake.
 
 While the computer is still on the lock screen, keyboard and mouse activity is ignored, so a
-pet walking over the keyboard does not keep it awake. If Windows is set not to ask for
-sign-in on wake, there is no lock screen to go by, and any keyboard or mouse use counts as a
-person.
+pet walking over the keyboard does not keep it awake.
+
+> **Fail-safe note: keep "require sign-in on wake" turned on.** Going back to sleep relies
+> on Windows showing the lock screen after a wake (Settings > Accounts > Sign-in options >
+> "If you've been away, when should Windows require you to sign in again?" set to "When PC
+> wakes up from sleep"). If that is turned off, there is no lock screen to go by. The script
+> then treats any keyboard or mouse use after the wake as a person at the desk, so a stray
+> key press leaves the computer on until someone sleeps it by hand. Check the current
+> setting with `powercfg /q SCHEME_CURRENT SUB_NONE CONSOLELOCK` (1 means sign-in is
+> required).
 
 | Situation at 03:00 | What happens |
 | --- | --- |
